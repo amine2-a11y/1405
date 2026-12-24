@@ -201,13 +201,22 @@ let allDone = false,
       if (psfreeNum === 1405) {
         mark("CHAIN-1405", "fw=" + key + " -> js/chain_1405.js (scamsploited)");
         handedOff = true;
-        await new Promise(function (res) {
-          var sc = document.createElement("script");
-          sc.src = "js/chain_1405.js";
-          sc.onload = res;
-          sc.onerror = res;
-          (document.body || document.documentElement).appendChild(sc);
-        });
+        try {
+          await new Promise(function (resolve, reject) {
+            var sc = document.createElement("script");
+            sc.src = "js/chain_1405.js";
+            sc.onload = resolve;
+            sc.onerror = function () {
+              reject(new Error("Could not load js/chain_1405.js (check offline cache / host path)"));
+            };
+            (document.body || document.documentElement).appendChild(sc);
+          });
+        } catch (chainLoadError) {
+          handedOff = false;
+          mark("CHAIN-1405-LOAD-ERROR", chainLoadError.message || String(chainLoadError));
+          state("14.05 chain file failed to load — clear browser cache and reload", "bad");
+          return;
+        }
         return;
       }
       state("no offsets for this firmware", "bad");

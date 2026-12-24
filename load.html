@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" manifest="cache.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Amine PS4</title>
+    <style>
+:root{color-scheme:dark;--bg:#07111d;--line:rgba(115,180,210,.2);--muted:#8ca5b8;--text:#edf7ff;--cyan:#55d9e8;--blue:#398bff;--green:#65e6ad;--amber:#ffc66d;--red:#ff7185}*,*::before,*:after{box-sizing:border-box;margin:0;padding:0}html,body{min-height:100%;background:radial-gradient(ellipse at 15% 8%,#1b678b3d,transparent 42%),radial-gradient(ellipse at 90% 90%,#1e539d33,transparent 38%),var(--bg);color:var(--text);font:14px/1.65 Arial,sans-serif}#brand{padding:17px 24px;border-bottom:1px solid var(--line);font-size:16px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:12px;background:#05101c73}#brand img{width:38px;height:38px;border-radius:11px;border:1px solid #55d9e859}#spin{position:fixed;top:calc(50% + 12px);left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border:4px solid #89b8cf29;border-top-color:var(--cyan);border-right-color:var(--blue);border-radius:50%;animation:spin .9s linear infinite;filter:drop-shadow(0 0 12px #55d9e840)}@keyframes spin{to{transform:rotate(360deg)}}#msg{position:fixed;top:50%;left:20px;right:20px;transform:translateY(-50%);text-align:center;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red);display:none}#success{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:28px 34px;width:min(390px,calc(100vw - 36px));border:1px solid #65e6ad3d;border-radius:22px;background:linear-gradient(145deg,#102b36f5,#071622f7);box-shadow:0 24px 80px #0007}#success-check{width:72px;height:72px;border-radius:22px;background:var(--green);display:flex;align-items:center;justify-content:center;animation:popIn .4s cubic-bezier(.175,.885,.32,1.275) both}#success-check svg{width:38px;height:38px;stroke:#062018;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;fill:none}#success-check svg polyline{stroke-dasharray:50;stroke-dashoffset:50;animation:drawCheck .35s ease .3s forwards}#success-label{font-size:20px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--green);animation:fadeUp .4s ease .2s both}#success-sub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);animation:fadeUp .4s ease .35s both}@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}@keyframes drawCheck{to{stroke-dashoffset:0}}@keyframes fadeUp{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}#wrap{padding:0}#state,#out{display:none}body.done #spin,body.fail #spin{display:none}body.done #success{display:flex}body.fail #msg{display:block}body.log #spin,body.log #msg,body.log #success{display:none}body.log #wrap{padding:24px}body.log #state{display:block;font-size:16px;font-weight:bold;margin-bottom:12px;letter-spacing:.08em}body.log #out{display:block;white-space:pre-wrap;font:12px/1.5 monospace;background:#05101ccc;border:1px solid var(--line);border-radius:12px;padding:14px;height:calc(100vh - 110px);overflow:auto}.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}code{color:var(--cyan);background:#55d9e81a;padding:2px 4px;border-radius:4px}
+</style>
+  </head>
+  <body>
+    <div id="brand"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b2437%27/%3E%3Cpath d=%27M14 43V21h7l11 13 11-13h7v22h-8V33L32 44 22 33v10z%27 fill=%27%2355d9e8%27/%3E%3C/svg%3E" alt="">Amine PS4 <span style="margin-left:auto;color:#8ca5b8;font-size:10px;letter-spacing:.14em">PS4 LOADER</span></div>
+
+    <div id="spin"></div>
+    <div id="msg" data-i18n="restart_console">Restart your console</div>
+
+    <div id="success">
+      <div id="success-check">
+        <svg viewBox="0 0 24 24">
+          <polyline points="4,13 9,18 20,7" />
+        </svg>
+      </div>
+      <div id="success-label" data-i18n="jb_success">Jailbreak Successful</div>
+    </div>
+
+    <div id="wrap"><div id="state"></div><div id="out"></div></div>
+
+    <script src="js/i18n.js"></script>
+    <script>
+      grApply();
+      var rawQuery = location.search || location.hash.slice(1);
+      /* People type load.html#payload=goldhen?log=1&... -- a ? inside the
+         hash where & belongs. Normalize those (only before known param
+         names, so a webhook URL's ?thread_id=... is left alone) and rewrite
+         the URL, so every chain below parses the same clean query. */
+      (function () {
+        var q = String(rawQuery || "").replace(/^\?/, "");
+        var norm = q.replace(/\?(?=(payload|log|webhook|webhook_ck|force|jb|patch|h1|repl|verbose|slots|primattempts|pro_dmem_manual)=)/g, "&");
+        if (norm !== q) {
+          rawQuery = norm;
+          try {
+            history.replaceState(null, "", location.pathname + (location.search ? "?" : "#") + norm);
+          } catch (e) {}
+        }
+      })();
+      var urlParams = new URLSearchParams(rawQuery);
+      var payload = urlParams.get("payload");
+      if (payload === "hen" || payload === "goldhen") window.selectedPayload = payload;
+
+      /* On 14.04, core.js reads `slots` at module-import time and chain_afunix.js
+         expects h1=1, repl=1, verbose=1, slots=5000000, primattempts=3 (from
+         saudid0s/1404hen). Inject them before ./js/jb.js loads, staying in the
+         hash when location.search is empty so cache.appcache keeps matching.
+         Also supports an opt-in ?webhook=https://discord.com/api/webhooks/...
+         (and optional &webhook_ck=1) parameter for capturing the full 14.04 log. */
+      /* Opt-in Discord webhook logging for ANY firmware (previously 14.04
+         only): ?webhook=https://discord.com/api/webhooks/... (optional
+         &webhook_ck=1 for per-chunk sends). Lets us see why a jailbreak
+         failed on a console we cannot touch. */
+      var whParam = urlParams.get("webhook");
+      var whCk = urlParams.get("webhook_ck") === "1";
+      if (!whParam && location.search && location.hash) {
+        try {
+          var hp = new URLSearchParams(location.hash.slice(1));
+          whParam = hp.get("webhook");
+          if (!whCk) whCk = hp.get("webhook_ck") === "1";
+        } catch (e) {}
+      }
+      var whRe = /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[A-Za-z0-9._-]+(?:\?thread_id=\d+)?$/;
+      if (whParam && whRe.test(whParam)) {
+        (function (whUrl) {
+          window.__gr1404WebhookCk = whCk;
+          window.__grSendWebhook = function (content, fileText, fileName, sync) {
+            var text = String(content || "PS4 log").slice(0, 1950);
+            var fd = null;
+            try {
+              fd = new FormData();
+              fd.append("payload_json", JSON.stringify({ content: text }));
+              if (fileText != null && fileText !== "") {
+                fd.append(
+                  "files[0]",
+                  new Blob([String(fileText)], { type: "text/plain" }),
+                  fileName || "ps4-log.txt"
+                );
+              }
+            } catch (e) { fd = null; }
+            if (!fd) return sync ? undefined : Promise.resolve(false);
+            if (sync) {
+              try {
+                var sx = new XMLHttpRequest();
+                sx.open("POST", whUrl, false);
+                sx.send(fd);
+              } catch (e) {}
+              return;
+            }
+            return new Promise(function (resolve) {
+              var done = false;
+              var finish = function (ok) {
+                if (done) return;
+                done = true;
+                resolve(ok);
+              };
+              var timer = setTimeout(function () { finish(false); }, 5000);
+              if (typeof fetch === "function") {
+                try {
+                  fetch(whUrl, { method: "POST", mode: "no-cors", body: fd })
+                    .then(function () { clearTimeout(timer); finish(true); })
+                    .catch(function () { clearTimeout(timer); finish(false); });
+                  return;
+                } catch (e) {}
+              }
+              try {
+                var ax = new XMLHttpRequest();
+                ax.open("POST", whUrl, true);
+                ax.timeout = 5000;
+                ax.onloadend = function () { clearTimeout(timer); finish(true); };
+                ax.onerror = function () { clearTimeout(timer); finish(false); };
+                ax.ontimeout = function () { clearTimeout(timer); finish(false); };
+                ax.send(fd);
+              } catch (e) {
+                clearTimeout(timer);
+                finish(false);
+              }
+            });
+          };
+        })(whParam);
+      }
+
+      var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+      if (fwMatch) {
+        var fwMinor = parseInt(fwMatch[2], 16).toString(16);
+        if (fwMinor.length < 2) fwMinor = "0" + fwMinor;
+        var grFwStr = fwMatch[1] + "." + fwMinor;
+
+        if (grFwStr === "14.04") {
+          var origParams = new URLSearchParams(rawQuery);
+          origParams.delete("webhook");
+          origParams.delete("webhook_ck");
+          var origQs = origParams.toString();
+          var origUrl = location.pathname + (origQs ? ((location.search ? "?" : "#") + origQs) : "");
+
+          var q1404 = new URLSearchParams(rawQuery);
+          q1404.delete("webhook");
+          q1404.delete("webhook_ck");
+          if (!q1404.has("h1")) q1404.set("h1", "1");
+          if (!q1404.has("repl")) q1404.set("repl", "1");
+          if (!q1404.has("verbose")) q1404.set("verbose", "1");
+          if (!q1404.has("slots")) q1404.set("slots", "5000000");
+          if (!q1404.has("primattempts")) q1404.set("primattempts", "3");
+          /* Auto-arm the PS4 Pro DMEM test (no UI change, no URL to type):
+             the browser user agent cannot tell Pro from Fat/Slim, but the
+             DMEM map can -- js/stages/01_fire_bh.js stays silent on standard
+             maps and shows one confirm dialog only on Pro-like maps. Pass
+             pro_dmem_manual=0 to opt out entirely. */
+          if (!q1404.has("pro_dmem_manual")) q1404.set("pro_dmem_manual", "1");
+          var qs1404 = q1404.toString();
+          window.__gr1404Query = qs1404;
+          try {
+            history.replaceState(
+              null,
+              "",
+              location.pathname + (location.search ? "?" : "#") + qs1404
+            );
+          } catch (e) {
+            window.__gr1404ReplaceErr = String((e && e.message) || e);
+          }
+          if (location.search.indexOf("slots=") < 0 && location.hash.indexOf("slots=") < 0) {
+            try { location.hash = qs1404; } catch (e) {}
+          }
+          window.__cleanBar = function () {
+            try { history.replaceState(null, "", origUrl); } catch (e) {}
+          };
+        }
+
+        /* 14.05 shipped after many consoles already cached the host: a stale
+           cache runs the old jb.js and fails with "no offsets". If the
+           offline cache updates while we are here, swap and reload once --
+           the 14.05 chain is built around page reloads. */
+        if (grFwStr === "14.05") {
+          var acUp = window.applicationCache;
+          if (acUp) {
+            if (acUp.status === acUp.IDLE || acUp.status === acUp.UNCACHED) {
+              try { sessionStorage.removeItem("gr1405_reloaded"); } catch (e) {}
+            }
+            acUp.addEventListener("updateready", function () {
+              try { acUp.swapCache(); } catch (e) {}
+              var already = false;
+              try {
+                already = sessionStorage.getItem("gr1405_reloaded") === "1";
+                sessionStorage.setItem("gr1405_reloaded", "1");
+              } catch (e) { already = false; }
+              if (!already) setTimeout(function () { location.reload(); }, 300);
+            }, false);
+            if (acUp.status === acUp.UPDATEREADY) {
+              try { acUp.swapCache(); } catch (e) {}
+            }
+          }
+        }
+      }
+
+      function loaderError() {
+        document.body.className = "fail";
+        var m = grT("loader_error");
+        document.getElementById("msg").textContent = m;
+        if (typeof window.__grSendWebhook === "function") {
+          try {
+            window.__grSendWebhook(
+              "PS4 14.04 | FAIL | loaderError (./js/jb.js failed to load)",
+              "UA: " + navigator.userAgent + "\nError: " + m,
+              "ps4-1404-loader-error.txt",
+              false
+            );
+          } catch (e) {}
+        }
+      }
+    </script>
+    <script type="module" src="./js/jb.js" onerror="loaderError()"></script>
+  </body>
+</html>

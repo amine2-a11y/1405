@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<title>Amine PS4</title>
+<style>
+:root{color-scheme:dark;--bg:#07111d;--panel:rgba(12,27,43,.92);--line:rgba(115,180,210,.2);--muted:#8ca5b8;--text:#edf7ff;--cyan:#55d9e8;--blue:#398bff;--green:#65e6ad;--amber:#ffc66d;--red:#ff7185}* ,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html,body{min-height:100%;width:100%;background:linear-gradient(90deg,rgba(4,12,22,.58),rgba(4,12,22,.22) 48%,rgba(4,12,22,.58)),linear-gradient(0deg,rgba(4,12,22,.35),rgba(4,12,22,.12)),url('assets/amine-background.jpg') center center/cover fixed,var(--bg);color:var(--text);font:14px/1.6 Arial,Helvetica,sans-serif}body{display:flex;align-items:center;justify-content:center;padding:28px 16px;position:relative;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.10;background-image:linear-gradient(rgba(118,185,211,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(118,185,211,.07) 1px,transparent 1px);background-size:42px 42px}#w{position:relative;width:100%;max-width:520px;padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(7,19,32,.84),rgba(5,13,24,.88));box-shadow:0 24px 80px #0007,inset 0 1px #ffffff0d;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:13px;margin-bottom:26px;color:var(--text);font-size:18px;font-weight:800;letter-spacing:.04em}.brand img{width:42px;height:42px;border-radius:13px;object-fit:cover;border:1px solid #55d9e859;box-shadow:0 0 22px #55d9e822}.brand small{display:block;margin-top:2px;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}.row{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:42px;padding:8px 0;border-bottom:1px solid #73b4d21a}.lbl{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}.val{text-align:right;word-break:break-word;font-size:13px;font-weight:700}.ok{color:var(--green)}.warn{color:var(--amber)}.err{color:var(--red)}.dim{color:var(--muted)}hr{border:0;border-top:1px solid var(--line);margin:18px 0}#picker{margin-top:22px;display:none}.ptitle{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:14px;text-align:center}.btns{display:flex;gap:12px}.btn{flex:1;min-height:48px;padding:13px 16px;border:1px solid #55d9e873;border-radius:12px;background:linear-gradient(135deg,#35c9da,#398bff);color:#04121f;font:bold 13px/1 Arial,sans-serif;cursor:pointer;text-transform:uppercase;letter-spacing:.12em;text-align:center;box-shadow:0 8px 24px #35c9da26;transition:transform .15s,filter .15s}.btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-2px)}.btn.ghost{background:#ffffff09;color:var(--text);border-color:var(--line);box-shadow:none}.btn.ghost:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}.btn:focus:not(:disabled){outline:2px solid var(--cyan);outline-offset:3px}.btn:disabled{background:#172838;color:#62798b;border-color:#263d50;cursor:not-allowed;box-shadow:none}#note{margin-top:18px;font-size:11px;color:var(--muted);min-height:18px;text-align:center}html[dir=rtl] .lbl{white-space:normal}@media(max-width:480px){#w{padding:22px 18px;border-radius:18px}.brand{font-size:16px}.row{min-height:40px}.btns{gap:9px}.btn{padding-inline:9px}}
+</style>
+</head>
+<body>
+<div id="w">
+  <div class="brand"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b2437%27/%3E%3Cpath d=%27M14 43V21h7l11 13 11-13h7v22h-8V33L32 44 22 33v10z%27 fill=%27%2355d9e8%27/%3E%3C/svg%3E" alt="Amine PS4"><span>Amine PS4<small>PlayStation 4 • 9.00–14.05</small></span></div>
+  <div class="row"><span class="lbl" data-i18n="fw">Firmware</span><span class="val" id="v-fw">detecting...</span></div>
+  <div class="row"><span class="lbl" data-i18n="support">Support</span><span class="val" id="v-sup">&mdash;</span></div>
+  <div class="row"><span class="lbl" data-i18n="status">Status</span><span class="val" id="v-st">detecting firmware...</span></div>
+  <div class="row"><span class="lbl" data-i18n="cache">Cache</span><span class="val" id="v-cache">&mdash;</span></div>
+  <hr>
+
+  <div id="picker">
+    <div class="ptitle" id="picker-title">Ready</div>
+    <div class="btns" id="btn-container"></div>
+  </div>
+  <div id="note"></div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+    function set(id, txt, cls) {
+        var e = $(id);
+        if (e) {
+            e.textContent = txt;
+            e.className = "val" + (cls ? " " + cls : "");
+        }
+    }
+    function setState(t, c) {
+        var cls = c === "warn" ? "warn" : c === "bad" ? "err" : c === "ok" ? "ok" : "";
+        set("v-st", t, cls);
+    }
+    function setCache(t, ok) {
+        set("v-cache", t, ok ? "ok" : "dim");
+    }
+
+    var params = new URLSearchParams(location.search);
+    /* Every row js/ps4_offsets.js carries, and which kernel stage drives it:
+         9.00-9.60       psfree     (js/chain_psfree.js + js/psfree/bundle.js,
+                                    goldhen.bin / hen_legacy.bin; 7.00-8.52
+                                    also run via ?force=1, unadvertised)
+         10.01-12.02  lapse      (js/chain_lapse.js, 11.52 aliases 11.50)
+         12.50-12.52  poops      (js/chain_poops.js)
+         13.00-13.52  this page  (js/jb.js)
+         14.00-14.02  afterglow  (js/afterglow.js, 14.02 uses goldhen.bin / hen_1404.bin)
+         14.04        afunix     (js/chain_afunix.js + js/stages/, goldhen.bin / hen_1404.bin)
+         14.05        scamsploited (js/chain_1405.js, font UAF -> kernel R/W,
+                                      goldhen.bin b19.2 / hen_1405.bin ps4-hen r190)
+       13.00 is not poops here: its row has the full kernel table and is
+       proven through the aio chain this page already runs.
+       12.20-12.49 are absent on purpose -- lapse ends at 12.02 and poops
+       starts at 12.50, so nothing drives them.
+       9.61-10.00 are absent on purpose -- psfree-lapse ends at 9.60 and
+       lapse starts at 10.01, so nothing drives them.
+       GoldHEN is ONE universal binary for every firmware: bin/goldhen.bin
+       is v2.4b19.2 (the 14.05 build -- proven working on a 14.05 console)
+       and is backward compatible with older firmware, so the per-firmware
+       GoldHEN files were deleted (cache rev 17). */
+    var SUPPORTED = {
+        900: 1, 903: 1, 904: 1, 950: 1, 951: 1, 960: 1,
+        1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
+        1250: 1, 1252: 1,
+        1300: 1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1, 1404: 1,
+        1405: 1,
+    };
+
+    var key = null, fwnum = null;
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (m) {
+        var ms = parseInt(m[2], 16).toString(16);
+        if (ms.length < 2) ms = "0" + ms;
+        key = m[1] + "." + ms;
+        fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    }
+
+    var forced = params.get("force") === "1";
+    var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
+
+    set("v-fw", key || grT("not_ps4"), key ? "ok" : "err");
+    set("v-sup", supported ? grT("supported") : grT("not_supported"), supported ? "ok" : "err");
+    setState(grT("detecting_fw"));
+
+    function go(payload) {
+        setState(grT("loading"), "warn");
+        var options = new URLSearchParams(location.search || location.hash.slice(1));
+        if (payload) options.set("payload", payload);
+        var query = options.toString();
+        location.replace("load.html" + (query ? "#" + query : ""));
+    }
+
+    function showPicker(isSupported) {
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        container.innerHTML = "";
+
+        if (!isSupported) {
+            setState(grT("unsupported_fw"), "err");
+            ptitle.textContent = grT("unsupported_title", { fw: (key || "unknown") });
+
+            var btn = document.createElement("button");
+            btn.className = "btn ghost";
+            btn.textContent = grT("run_anyway");
+            btn.onclick = function () { go(); };
+            container.appendChild(btn);
+            btn.focus();
+        } else {
+            setState(grT("ready"), "ok");
+            ptitle.textContent = grT("choose_payload");
+
+            /* ── GoldHEN (default, always focused first) ── */
+            var btnGH = document.createElement("button");
+            btnGH.className = "btn";
+            btnGH.textContent = "GoldHEN";
+            btnGH.setAttribute("tabindex", "1");
+            btnGH.onclick = function () { go("goldhen"); };
+
+            /* ── HEN (only reachable by navigating right / sliding pad) ── */
+            var btnHen = document.createElement("button");
+            btnHen.className = "btn ghost";
+            btnHen.textContent = "HEN";
+            btnHen.setAttribute("tabindex", "2");
+            btnHen.onclick = function () { go("hen"); };
+
+            container.appendChild(btnGH);
+            /* 14.05 ships HEN too since cache rev 17 (bin/hen_1405.bin,
+               ps4-hen pre-release-main-190 "Add 14.05 support") */
+            container.appendChild(btnHen);
+
+            /*
+             * Focus GoldHEN immediately. Pressing X on the PS4 controller
+             * fires the focused button immediately.
+             */
+            btnGH.focus();
+
+            var note = $("note");
+            if (note) { note.textContent = ""; }
+
+            /*
+             * Keyboard trap: arrow-key / D-pad navigation between
+             * the two buttons so the PS4 controller works correctly.
+             */
+            function handleNav(e) {
+                var focused = document.activeElement;
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                    e.preventDefault();
+                    if (focused === btnGH && !btnHen.disabled) { btnHen.focus(); }
+                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (focused === btnHen && !btnGH.disabled) { btnGH.focus(); }
+                }
+            }
+
+            btnGH.addEventListener("keydown", handleNav);
+            btnHen.addEventListener("keydown", handleNav);
+        }
+    }
+
+    function promptReload() {
+        setState(grT("update_ready"), "warn");
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        ptitle.textContent = grT("cache_updated_title");
+        container.innerHTML = "";
+
+        var btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = grT("reload_page");
+        btn.onclick = function () { location.reload(); };
+        container.appendChild(btn);
+        btn.focus();
+    }
+
+    var ac = window.applicationCache;
+
+    function cacheReady() {
+        setCache(grT("cache_cached"), true);
+        showPicker(supported);
+    }
+    function cacheError() {
+        if (ac.status === ac.IDLE) return cacheReady();
+        setCache(grT("cache_unavailable"), false);
+        showPicker(supported);
+    }
+    function cacheUpdated() {
+        try { ac.swapCache(); } catch (e) {}
+        setCache(grT("cache_updated"), true);
+        promptReload();
+    }
+    function cacheDownloading() {
+        setCache(grT("cache_downloading"), false);
+        $("picker").style.display = "none";
+    }
+
+    if (!ac) {
+        setCache(grT("cache_unsupported"), false);
+        showPicker(supported);
+    } else {
+        ac.addEventListener("downloading", cacheDownloading, false);
+        ac.addEventListener("progress", function (e) {
+            if (e && e.total) setCache(grT("cache_progress", { n: Math.round(e.loaded / e.total * 100) }), false);
+        }, false);
+        ac.addEventListener("cached",      cacheReady,    false);
+        ac.addEventListener("noupdate",    cacheReady,    false);
+        ac.addEventListener("updateready", cacheUpdated,  false);
+        ac.addEventListener("error",       cacheError,    false);
+        ac.addEventListener("obsolete",    cacheError,    false);
+
+        if      (ac.status === ac.UPDATEREADY)  cacheUpdated();
+        else if (ac.status === ac.IDLE)         cacheReady();
+        else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
+        else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+        else setCache(grT("cache_checking"), false);
+    }
+
+    /* Re-translate the dynamic status rows and picker when the user picks a
+       new language from the selector. */
+    window.grOnLangChange = function () {
+        set("v-fw", key || grT("not_ps4"), key ? "ok" : "err");
+        set("v-sup", supported ? grT("supported") : grT("not_supported"), supported ? "ok" : "err");
+        if ($("picker") && $("picker").style.display !== "none"
+            && $("picker-title").textContent !== grT("cache_updated_title")) {
+            showPicker(supported);
+        }
+    };
+    grApply();
+})();
+</script>
+</body>
+</html>

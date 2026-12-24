@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Amine PS4 theme refresh (rev 18)
+# Amine PS4 theme refresh (rev 19) + isolated REX HEN
 
 ./
 index.html
@@ -32,7 +32,6 @@ bin/hen.bin
 bin/hen_1404.bin
 bin/hen_1405.bin
 bin/goldhen.bin
-bin/rexhen.bin
 bin/hen_legacy.bin
 bin/patches/1001.bin
 bin/patches/1100.bin
@@ -50,3 +49,18 @@ assets/amine-background.jpg
 
 NETWORK:
 *
+
+# REX HEN isolated page (lazy-loaded; runtime not resident on the main screen)
+rex/index.html
+rex/cache.appcache
+rex/src/main.js
+rex/src/misc.js
+rex/src/userland.js
+rex/src/kernel.js
+rex/src/worker.js
+rex/src/thread.js
+rex/src/ps4/impl.js
+rex/src/ps4/afterglow.js
+rex/src/ps4/rexhen.bin
+rex/LICENSE.txt
+rex/CREDITS.md

@@ -137,6 +137,17 @@
                ps4-hen pre-release-main-190 "Add 14.05 support") */
             container.appendChild(btnHen);
 
+            /* REX HEN is cached, but intentionally not executable yet:
+               the supplied rexhen.bin does not match this project's known
+               payload header/format (existing payloads begin with E9).
+               Enable only after its origin, ABI and firmware support are verified. */
+            var btnRex = document.createElement("button");
+            btnRex.className = "btn ghost";
+            btnRex.textContent = "REX HEN (NOT VERIFIED)";
+            btnRex.disabled = true;
+            btnRex.title = "Payload format and firmware compatibility not verified";
+            container.appendChild(btnRex);
+
             /*
              * Focus GoldHEN immediately. Pressing X on the PS4 controller
              * fires the focused button immediately.

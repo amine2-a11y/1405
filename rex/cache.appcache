@@ -1,0 +1,13 @@
+CACHE MANIFEST
+# REX HEN minimal offline bundle v1
+CACHE:
+index.html
+src/main.js
+src/misc.js
+src/userland.js
+src/kernel.js
+src/worker.js
+src/thread.js
+src/ps4/impl.js
+src/ps4/afterglow.js
+src/ps4/rexhen.bin

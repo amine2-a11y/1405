@@ -205,7 +205,7 @@
         if (typeof window.__grSendWebhook === "function") {
           try {
             window.__grSendWebhook(
-              "PS4 14.04 | FAIL | loaderError (./js/jb.js failed to load)",
+              "PS4 " + grFwStr + " | FAIL | loaderError (./js/jb.js failed to load)",
               "UA: " + navigator.userAgent + "\nError: " + m,
               "ps4-1404-loader-error.txt",
               false

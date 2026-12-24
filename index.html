@@ -103,10 +103,15 @@ function run(){
     if(iw && iw.FontFace) installThen(iw.FontFace.prototype);
     plog("X1408S-IFRAME","iw="+(!!iw)+" idoc="+(!!idoc));
         var fontAb=null;
-    try{ var fx=new XMLHttpRequest(); fx.open("GET","f.ttf",false); fx.responseType="arraybuffer"; fx.send(); if(fx.response) fontAb=fx.response; }catch(e){ plog("X1408S-FX1",String(e)); }
-    if(!fontAb){
-      try{ var fy=new XMLHttpRequest(); fy.open("GET","f.ttf",false); fy.overrideMimeType("text/plain; charset=x-user-defined"); fy.send(); var rt=fy.responseText; var fb=new Uint8Array(rt.length); for(var fi=0;fi<rt.length;fi++) fb[fi]=rt.charCodeAt(fi)&0xff; fontAb=fb.buffer; }catch(e2){ plog("X1408S-FX2",String(e2)); }
-    }
+    // Synchronous XHR in a document cannot use responseType="arraybuffer".
+    // Read bytes through the existing x-user-defined fallback instead.
+    try{
+      var fy=new XMLHttpRequest(); fy.open("GET","f.ttf",false);
+      fy.overrideMimeType("text/plain; charset=x-user-defined"); fy.send();
+      var rt=fy.responseText; var fb=new Uint8Array(rt.length);
+      for(var fi=0;fi<rt.length;fi++) fb[fi]=rt.charCodeAt(fi)&0xff;
+      fontAb=fb.buffer;
+    }catch(e2){ plog("X1408S-FX2",String(e2)); }
     if(fontAb){ srcView=new Uint8Array(fontAb); plog("X1408S-FONT","len="+srcView.length); } else { plog("X1408S-FONT","FAIL"); }
     var fam2="Z"+Date.now(); var face2=new window.FontFace(fam2, srcView); document.fonts.add(face2); plog("X1408S-FACE2","fam2="+fam2);
     mode=1; newFamilyIn(window,document,"S1");

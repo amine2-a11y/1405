@@ -1,6 +1,6 @@
 /* EXLPO offline shell. Requires HTTPS or localhost; file:// cannot register service workers. */
 'use strict';
-const CACHE_NAME = 'amine-ps4-1405-shell-v1';
+const CACHE_NAME = 'amine-ps4-1405-shell-v2';
 const CORE = ['./index.html', './rpc_worker.js', './goldhen.bin', './manifest.webmanifest'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

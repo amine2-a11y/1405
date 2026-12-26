@@ -140,25 +140,11 @@
             btnRex.setAttribute("tabindex", "3");
             btnRex.onclick = function () { location.href = "rex/index.html"; };
 
-            /* DiamondX HEN is a separate, fully cached offline exploit page.
-               Its upstream project supports PS4 9.00 through 14.02 only. */
-            var btnDiamondX = document.createElement("button");
-            btnDiamondX.className = "btn ghost";
-            btnDiamondX.textContent = "DiamondX HEN";
-            btnDiamondX.setAttribute("tabindex", "4");
-            btnDiamondX.onclick = function () { location.href = "diamondx/index.html"; };
-            var diamondXSupported = fwnum !== null && fwnum >= 900 && fwnum <= 1402;
-            btnDiamondX.disabled = !diamondXSupported;
-            if (!diamondXSupported) {
-                btnDiamondX.title = "DiamondX HEN supports PS4 9.00–14.02";
-            }
-
             container.appendChild(btnGH);
             /* 14.05 ships HEN too since cache rev 17 (bin/hen_1405.bin,
                ps4-hen pre-release-main-190 "Add 14.05 support") */
             container.appendChild(btnHen);
             container.appendChild(btnRex);
-            container.appendChild(btnDiamondX);
 
             /*
              * Focus GoldHEN immediately. Pressing X on the PS4 controller
@@ -179,11 +165,9 @@
                     e.preventDefault();
                     if (focused === btnGH && !btnHen.disabled) { btnHen.focus(); }
                     else if (focused === btnHen && !btnRex.disabled) { btnRex.focus(); }
-                    else if (focused === btnRex && !btnDiamondX.disabled) { btnDiamondX.focus(); }
                 } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
                     e.preventDefault();
-                    if (focused === btnDiamondX && !btnRex.disabled) { btnRex.focus(); }
-                    else if (focused === btnRex && !btnHen.disabled) { btnHen.focus(); }
+                    if (focused === btnRex && !btnHen.disabled) { btnHen.focus(); }
                     else if (focused === btnHen && !btnGH.disabled) { btnGH.focus(); }
                 }
             }
@@ -191,7 +175,6 @@
             btnGH.addEventListener("keydown", handleNav);
             btnHen.addEventListener("keydown", handleNav);
             btnRex.addEventListener("keydown", handleNav);
-            btnDiamondX.addEventListener("keydown", handleNav);
         }
     }
 

@@ -1,0 +1,18 @@
+AMINE PS4 — OFFLINE PACKAGE AUDIT REV23
+
+Packaging corrections:
+- Flattened the uploaded Ss11mm/Aaa11 project so index.html is at the ZIP root.
+- Rebuilt cache.appcache from the files actually shipped in this archive.
+- All HTML entry pages point to the shared root cache manifest.
+- Removed DiamondX PS5-only source files and made its launcher PS4-only.
+- Removed the unused stale REX-specific manifest.
+- Added .nojekyll for static GitHub Pages publishing.
+
+Manifest entries: 79
+Missing manifest entries: 0 (verified below)
+
+IMPORTANT LIMITATIONS:
+- Static inspection cannot prove that a PS4 browser will accept AppCache or that GitHub Pages returns the required MIME type on the user's exact deployment.
+- First access and first cache download require internet/DNS. The reported PS4 error 0x00000006 / Couldn't resolve host name is a DNS/hostname resolution failure before page or cache download; source code cannot repair that network failure.
+- No real PS4 hardware exploit/cache test was performed. Do not treat this audit as proof that a jailbreak works.
+- Preserve upstream exploit binaries and source logic except for DiamondX's PS4-only platform selection.

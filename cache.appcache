@@ -1,16 +1,12 @@
 CACHE MANIFEST
-# Amine PS4 complete offline bundle - cache revision 22
+# Amine PS4 offline cache revision 23.1
 
 CACHE:
 404.html
 AMINE-PS4-DIAMONX-OFFLINE.txt
 AUDIT-DiamondX.txt
-AUDIT-OFFLINE-REV22.txt
+AUDIT-OFFLINE-REV23.txt
 README.md
-VALIDATION-RESULT.txt
-index.html
-load.html
-rpc_worker.js
 assets/amine-background.jpg
 bin/goldhen.bin
 bin/hen-upto1405.bin
@@ -38,15 +34,14 @@ diamondx/src/kernel.js
 diamondx/src/lapse.js
 diamondx/src/main.js
 diamondx/src/misc.js
-diamondx/src/thread.js
-diamondx/src/userland.js
-diamondx/src/worker.js
 diamondx/src/ps4/afterglow.js
 diamondx/src/ps4/impl.js
 diamondx/src/ps4/payload.bin
-diamondx/src/ps5/impl.js
-diamondx/src/ps5/relapse.js
+diamondx/src/thread.js
+diamondx/src/userland.js
+diamondx/src/worker.js
 fonts/f1405.ttf
+index.html
 js/NOTICE-1405.md
 js/afterglow.js
 js/chain_1405.js
@@ -60,23 +55,20 @@ js/int64.js
 js/jb.js
 js/mem.js
 js/ps4_offsets.js
-js/rpc_worker.js
-js/rpc_worker_1405.js
 js/psfree/NOTICE-AGPL
 js/psfree/NOTICE.md
 js/psfree/bundle.js
+js/rpc_worker.js
+js/rpc_worker_1405.js
 js/stages/01_fire_bh.js
 js/stages/02_hen_def.js
+load.html
 rex/CREDITS.md
 rex/LICENSE.txt
-rex/cache.appcache
 rex/index.html
 rex/src/kernel.js
 rex/src/main.js
 rex/src/misc.js
-rex/src/thread.js
-rex/src/userland.js
-rex/src/worker.js
 rex/src/ps4/afterglow.js
 rex/src/ps4/arabic.bin
 rex/src/ps4/impl.js
@@ -84,3 +76,7 @@ rex/src/ps4/nexHEN-PS4.elf
 rex/src/ps4/nexHEN.bin
 rex/src/ps4/payload.bin
 rex/src/ps4/rexhen.bin
+rex/src/thread.js
+rex/src/userland.js
+rex/src/worker.js
+rpc_worker.js

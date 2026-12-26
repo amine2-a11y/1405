@@ -1,29 +1,46 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DiamondX HEN • Amine PS4</title>
     <style>
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-      }
-      #console {
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        padding: 20px;
-        font-size: 13px;
-        overflow: auto;
-        box-sizing: border-box;
-        font-family: 'Lucida Console', 'Courier New', 'Menlo';
-        background-color: #131416;
-        color: #c1c2c5;
-      }
+      :root{color-scheme:dark;--bg:#07111d;--line:rgba(115,180,210,.22);--muted:#8ca5b8;--text:#edf7ff;--cyan:#55d9e8;--blue:#398bff;--green:#65e6ad}
+      *{box-sizing:border-box}
+      html,body{min-height:100%;margin:0}
+      body{padding:22px;background:radial-gradient(ellipse at 15% 8%,#1b678b55,transparent 42%),radial-gradient(ellipse at 90% 90%,#1e539d44,transparent 38%),url("../assets/amine-background.jpg") center/cover fixed,var(--bg);color:var(--text);font:14px/1.6 Arial,sans-serif}
+      .shell{width:min(980px,100%);margin:0 auto;border:1px solid var(--line);border-radius:20px;background:rgba(5,16,28,.92);box-shadow:0 24px 80px #0008;overflow:hidden}
+      header{display:flex;align-items:center;gap:13px;padding:18px 22px;border-bottom:1px solid var(--line);background:#05101cbb}
+      .mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#0b2437;border:1px solid #55d9e859;color:var(--cyan);font-weight:900;font-size:18px}
+      .brand{font-size:16px;font-weight:900;letter-spacing:.04em}
+      .sub{font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+      .head-right{margin-left:auto;text-align:right}
+      .status{color:var(--green);font-size:10px;font-weight:800;letter-spacing:.12em}
+      main{padding:22px}
+      .title{margin:0 0 6px;font-size:18px;font-weight:900}
+      .hint{margin:0 0 16px;color:var(--muted);font-size:12px}
+      #console{min-height:300px;max-height:62vh;overflow:auto;margin:0;padding:18px;border:1px solid var(--line);border-radius:13px;background:#020912d9;color:#c7dce9;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 'Lucida Console','Courier New',monospace}
+      footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+      a{color:var(--cyan);text-decoration:none;border:1px solid #55d9e855;border-radius:9px;padding:8px 13px;font-weight:700}
+      a:focus{outline:2px solid var(--cyan);outline-offset:3px}
+      @media(max-width:520px){body{padding:10px}.shell{border-radius:15px}header,main{padding:16px}footer{padding:14px 16px}.head-right{display:none}#console{min-height:250px}}
     </style>
     <script src="src/main.js" defer></script>
-    <title>DiamondX HEN • Amine PS4</title>
   </head>
   <body>
-    <pre id="console">DiamondX HEN • Amine PS4\n</pre>
+    <div class="shell">
+      <header>
+        <div class="mark">A</div>
+        <div><div class="brand">Amine PS4</div><div class="sub">Offline jailbreak interface</div></div>
+        <div class="head-right"><div class="status">DIAMONDX HEN</div><div class="sub">Standalone launcher</div></div>
+      </header>
+      <main>
+        <h1 class="title">DiamondX HEN</h1>
+        <p class="hint">Exploit log • Keep the console on this page while the process runs.</p>
+        <pre id="console">DiamondX HEN • Amine PS4
+</pre>
+      </main>
+      <footer><span>Amine PS4 • DiamondX module</span><a href="../index.html">Back to main menu</a></footer>
+    </div>
   </body>
 </html>

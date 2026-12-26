@@ -47,6 +47,25 @@ bin/patches/1402.bin
 
 assets/amine-background.jpg
 
+# DiamondX HEN offline assets
+diamondx/LICENSE.txt
+diamondx/README.md
+diamondx/host.py
+diamondx/index.html
+diamondx/localhost.pem
+diamondx/src/kernel.js
+diamondx/src/lapse.js
+diamondx/src/main.js
+diamondx/src/misc.js
+diamondx/src/ps4/afterglow.js
+diamondx/src/ps4/impl.js
+diamondx/src/ps4/payload.bin
+diamondx/src/ps5/impl.js
+diamondx/src/ps5/relapse.js
+diamondx/src/thread.js
+diamondx/src/userland.js
+diamondx/src/worker.js
+
 NETWORK:
 *
 

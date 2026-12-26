@@ -1,0 +1,7 @@
+Amine PS4 + DiamondX HEN — Offline bundle
+Main project: original Amine PS4 loader retained.
+DiamondX HEN: added as a separate button/page under diamondx/.
+DiamondX source README scope: PS4 9.00–14.02; button is disabled outside this range.
+Offline cache: DiamondX files are listed in cache.appcache.
+The uploaded diamondx.bin was verified byte-identical to diamondx/src/ps4/payload.bin.
+Exploit source logic was not rewritten.

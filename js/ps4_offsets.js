@@ -577,14 +577,14 @@ PS4["14.00"] = Object.assign({}, PS4["13.52"], {
 /* 14.02 inherits the userland offsets from 14.00 (byte-identical WebKit to
    13.52/14.00; every gadget is byte-checked before use). Its kernel offsets,
    bootstrap and 15 patch sites live in js/afterglow.js, ported from
-   https://github.com/Amine PS4. HEN uses bin/hen_1404.bin, which
+   https://github.com/mansoor0x/sps. HEN uses bin/hen_1404.bin, which
    covers 4.74-14.04 including all 14.02 (0x57a) dispatchers. */
 PS4["14.02"] = Object.assign({}, PS4["14.00"], {
   alias_of: "13.52-webkit",
   own_kernel_stage: true,
   fw_status:
     "state=14.02 webkit=inherited-from-14.00 (checked at runtime) " +
-    "kernel=afterglow-apm-UAF (js/afterglow.js: 14.02 tables from Amine PS4) " +
+    "kernel=afterglow-apm-UAF (js/afterglow.js: 14.02 tables from mansoor0x/sps) " +
     "kpatch=1402.bin payload=goldhen.bin|hen_1404.bin bug=apm",
   kpatch: "1402.bin",
   payload: undefined,
@@ -709,32 +709,19 @@ PS4["12.02"] = Object.assign({}, PS4["12.00"], {
   kpatch: "1200.bin",
 });
 
-PS4["11.52"] = Object.assign({}, PS4["11.50"], {
-
-  alias_of: "11.50",
-
-  /* 11.52 shares 11.50's WebKit and libkernel; that is the whole reason it is
-
-     an alias and not its own row. The KernelView walk reads no kernel RVAs on
-
-     a lapse row, so the untested ones are only along for the ride. 1150.bin is
-
-     the patch set for both, on the same reasoning. */
-
-  fw_status:
-
-    "state=UNTESTED-on-hardware shares=11.50 " +
-
-    "webkit=assumed-identical-to-11.50 kernel_rvas=untested-vs-dump " +
-
-    "kpatch=1150.bin bug=lapse",
-
-  kpatch: "1150.bin",
-
-});
-
-
-
+PS4["11.52"] = Object.assign({}, PS4["11.50"], {
+  alias_of: "11.50",
+  /* 11.52 shares 11.50's WebKit and libkernel; that is the whole reason it is
+     an alias and not its own row. The KernelView walk reads no kernel RVAs on
+     a lapse row, so the untested ones are only along for the ride. 1150.bin is
+     the patch set for both, on the same reasoning. */
+  fw_status:
+    "state=UNTESTED-on-hardware shares=11.50 " +
+    "webkit=assumed-identical-to-11.50 kernel_rvas=untested-vs-dump " +
+    "kpatch=1150.bin bug=lapse",
+  kpatch: "1150.bin",
+});
+
 PS4["12.52"] = Object.assign({}, PS4["12.50"], {
   alias_of: "12.50",
   fw_status:

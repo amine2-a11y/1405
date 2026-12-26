@@ -1,8 +1,0 @@
-Validation summary
-JS files checked: 37
-JS syntax errors: 0
-Inline HTML scripts checked: passed
-Inline script errors: 0
-Manifest entries: 82
-Missing manifest files: 0
-Manifest attributes: {'index.html': 'cache.appcache', 'diamondx/index.html': '../cache.appcache', 'rex/index.html': '../cache.appcache'}

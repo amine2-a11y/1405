@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Amine PS4 14.05 loader fix (rev 20): offline asset URLs + chain load errors
+# Amine PS4 14.05 loader fix (rev 21): DiamondX offline module
 
 ./
 index.html
@@ -46,6 +46,20 @@ bin/patches/1400.bin
 bin/patches/1402.bin
 
 assets/amine-background.jpg
+
+
+# DiamondX HEN offline module (PS4 9.00–14.02 only)
+diamondx/index.html
+diamondx/src/main.js
+diamondx/src/misc.js
+diamondx/src/userland.js
+diamondx/src/kernel.js
+diamondx/src/lapse.js
+diamondx/src/thread.js
+diamondx/src/worker.js
+diamondx/src/ps4/impl.js
+diamondx/src/ps4/afterglow.js
+diamondx/src/ps4/payload.bin
 
 NETWORK:
 *
